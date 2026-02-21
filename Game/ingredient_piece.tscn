@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://bkelmdl0q2umx"]
+
+[ext_resource type="Script" uid="uid://uxhq4rext7ro" path="res://ingredient_piece.gd" id="1_o78ms"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_7yyj7"]
+friction = 0.8
+bounce = 0.1
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_aef42"]
+radius = 4.0
+
+[node name="IngredientPiece" type="RigidBody2D" unique_id=1875290009 groups=["ingredient"]]
+physics_material_override = SubResource("PhysicsMaterial_7yyj7")
+linear_damp = 0.5
+angular_damp = 1.0
+script = ExtResource("1_o78ms")
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=1559502136]
+texture_filter = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=965332104]
+shape = SubResource("CircleShape2D_aef42")

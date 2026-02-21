@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://cweusa41dcoxx"]
+
+[ext_resource type="Texture2D" uid="uid://pww2xq6a4cp6" path="res://backgrounds/bg_kitchen.png" id="1_ig7tw"]
+[ext_resource type="PackedScene" uid="uid://g8lk4l0foltg" path="res://taco_shell.tscn" id="2_0xm2m"]
+[ext_resource type="Script" uid="uid://blnqtb3ivemyv" path="res://spawner.gd" id="3_1bvp3"]
+[ext_resource type="PackedScene" uid="uid://bkelmdl0q2umx" path="res://ingredient_piece.tscn" id="4_lquwl"]
+[ext_resource type="Script" uid="uid://bl4tjxw8gkksm" path="res://kill_zone.gd" id="5_lquwl"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1bvp3"]
+size = Vector2(670, 37)
+
+[node name="Main" type="Node" unique_id=962919508]
+
+[node name="BackgroundLayer" type="CanvasLayer" parent="." unique_id=285587095]
+layer = -1
+
+[node name="BackgroundImage" type="TextureRect" parent="BackgroundLayer" unique_id=922880380]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_ig7tw")
+metadata/_edit_lock_ = true
+
+[node name="TacoShell" parent="." unique_id=470769637 instance=ExtResource("2_0xm2m")]
+position = Vector2(245, 179)
+
+[node name="Spawner" type="Node2D" parent="." unique_id=1227891695]
+script = ExtResource("3_1bvp3")
+ingredient_scene = ExtResource("4_lquwl")
+
+[node name="KillZone" type="Area2D" parent="." unique_id=1911973323]
+position = Vector2(-3, 1)
+script = ExtResource("5_lquwl")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="KillZone" unique_id=395931815]
+position = Vector2(250, 302.5)
+shape = SubResource("RectangleShape2D_1bvp3")
+
+[connection signal="body_entered" from="KillZone" to="KillZone" method="_on_body_entered"]

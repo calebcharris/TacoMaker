@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://g8lk4l0foltg"]
+
+[ext_resource type="Texture2D" uid="uid://san4qtire0ne" path="res://sprites/taco_shell.png" id="1_kv8aq"]
+
+[node name="TacoShell" type="StaticBody2D" unique_id=470769637]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1423628875]
+texture_filter = 1
+texture = ExtResource("1_kv8aq")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="." unique_id=1189750761]
+position = Vector2(0, -19.949999)
+scale = Vector2(1, 1.75)
+polygon = PackedVector2Array(-91, 27.4, -84, 29.114286, 0, 29.114286, 84, 29.114286, 93, 27.97143, 95, 37, -90, 36)
